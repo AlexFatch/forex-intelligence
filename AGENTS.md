@@ -1,6 +1,6 @@
 # Agent Instructions — Forex Intelligence
 
-This is the Forex Intelligence repository. Before coding, read `PROJECT_CONTEXT.md`, `DECISIONS.md`, `ARCHITECTURE.md`, and the relevant `DATABASE_DESIGN.md` and `API_DESIGN.md` sections. Follow `DEVELOPMENT_ROADMAP.md`; the immediate milestone is successful, verified backend startup, not broad feature implementation.
+This is the Forex Intelligence repository. Before coding, read `PROJECT_CONTEXT.md`, `DECISIONS.md`, `ARCHITECTURE.md`, and the relevant `DATABASE_DESIGN.md` and `API_DESIGN.md` sections. Follow `DEVELOPMENT_ROADMAP.md` and implement only its current slice.
 
 ## Repository boundaries
 

@@ -1,27 +1,45 @@
 # Forex Intelligence — API Design
 
-This is an initial contract direction. It does not claim that these endpoints or workflows are implemented. OpenAPI is the published contract and must match tested behavior.
+OpenAPI is the API contract. The endpoints marked implemented below are served by the Django backend; other resource groups remain planned.
 
 ## Conventions
 
-- Prefix product endpoints with `/api/v1/`.
-- JSON request/response bodies, consistent validation errors, pagination for collections, and timezone-aware ISO-8601 timestamps.
-- JWT authentication belongs solely to this application. Exact token lifetime, refresh rotation/revocation, MFA, and account recovery policy remain to be decided and security-reviewed.
+- Product endpoints use `/api/v1/`.
+- JSON request/response bodies, consistent validation errors, page-number pagination (50 results per page), and timezone-aware ISO-8601 timestamps.
+- JWT authentication belongs solely to this application. Exact token lifetime, refresh rotation/revocation, MFA, and account recovery policy remain to be security-reviewed.
 - Keep provider credentials and secrets out of API payloads and logs.
+- Prices are decimal strings, never binary floating-point values. Validation uses the instrument's `price_precision`.
 
-## Resource groups (planned)
+## Implemented Phase 2 resources
 
-- `/auth/`: token issue/refresh and product-local account/session operations.
-- `/instruments/`: instrument list/detail and management permissions.
-- `/market-data/`: licensed observation status and permitted data access; do not expose data beyond contractual rights.
-- `/signals/`: candidate creation, review/approval, publication, detail, revision history, expiry, and cancellation.
-- `/analysis/`: request/retrieve AI-assisted analysis with source/provenance and limitations.
-- `/verification/`: enqueue/status/history of deterministic verification runs and evidence references.
-- `/analytics/`: aggregate win rate, risk/reward, and weighted R with cohort and methodology metadata.
-- `/risk/`: risk configuration and deterministic assessment.
+- `GET /api/v1/instruments/`, `GET /api/v1/instruments/{id}/`: list/detail; filter lists with `?active=true|false`.
+- `GET /api/v1/instrument-categories/`, `GET /api/v1/instrument-categories/{id}/`: read available categories; category administration remains in Django admin.
+- `POST /api/v1/instruments/`, `PUT/PATCH /api/v1/instruments/{id}/`: create/update (no hard delete); category is a category slug.
+- `GET /api/v1/signals/`, `GET /api/v1/signals/{id}/`: list/detail; filter with `instrument` (database ID or canonical symbol), `direction`, `origin`, and `status`.
+- `POST /api/v1/signals/`: create a human draft or AI/hybrid candidate. The origin field is provenance metadata; this endpoint does not generate AI signals.
+- `POST /api/v1/signals/{id}/submit/`, `/approve/`, `/reject/`, `/publish/`, `/cancel/`: lifecycle actions. Rejection and cancellation require a reason; approval reason is optional.
+- `GET/POST /api/v1/signals/{id}/revisions/`: read revision history or append a corrected terms revision.
+- `GET /api/v1/signals/{id}/events/`, `/reviews/`: auditable lifecycle and review histories.
 
-## Contract rules
+Every revision requires a future expiry and at least one take-profit target. Entry range bounds must be supplied together and contain the entry. Target arrays are ordered nearest-to-farthest for the signal direction. These validations describe signal terms only; they do not represent fills or market verification.
 
-A response must distinguish `AI candidate` from `human-approved published` states and identify author/source. Mutating published terms creates an immutable new revision. Verification responses expose result certainty, price-side convention, source/time coverage, and limitations. Missing/ambiguous ticks, gaps, partial targets, stop losses, expiry, and cancellation must be represented explicitly. The API must not return a model-generated profitability decision as if it were verification.
+## Permissions and workflow
 
-Detailed status values, permissions, payload schemas, idempotency keys, pagination, filtering, rate limits, and error codes remain open until domain rules are agreed. Add contract tests as endpoints are implemented.
+All instrument and signal endpoints require JWT authentication and Django model permissions. Grant roles by assigning permissions to Django groups:
+
+- Instrument reader: `instruments.view_instrument`; instrument manager: `instruments.add_instrument` and `instruments.change_instrument`.
+- Instrument category reader: `instruments.view_instrumentcategory`.
+- Signal author: `signals.add_signal`, `signals.submit_signal`, `signals.revise_signal`; add `signals.cancel_signal` to permit cancellation.
+- Signal reviewer: `signals.review_signal`; signal publisher: `signals.publish_signal`; readers need `signals.view_signal`.
+
+The same actor cannot review a revision they authored. Review approval and publication are separate permissioned actions. Every origin must be submitted for human review, approved, then explicitly published. AI/hybrid candidates cannot skip those states.
+
+## Planned resource groups
+
+- `/market-data/`: licensed observation status and permitted data access; no provider integration exists yet.
+- `/analysis/`: AI-assisted analysis with source/provenance and limitations.
+- `/verification/`: deterministic verification runs and evidence references.
+- `/analytics/`: win rate, risk/reward, and weighted R with methodology metadata.
+- `/risk/`: deterministic risk configuration and assessment.
+
+Expiry processing is provided by the Celery task and `python manage.py expire_due_signals`; an operational scheduler must invoke one periodically. Production rate limits and error policy remain open. Contract and permission tests cover the implemented endpoints.

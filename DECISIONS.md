@@ -13,6 +13,17 @@ Record accepted requirements separately from unresolved choices. New decisions s
 - Analytics include win rate, risk/reward, and weighted R. Include risk and instrument management.
 - Market data must be paid/licensed and commercial rights verified before use. Payment integration should abstract providers for Zimbabwean and international customers.
 
+## Phase 2 implementation decisions
+
+- Instruments use a data-backed category table, not a closed asset-class enum. The seeded `forex` category requires three-letter base/quote codes and canonical concatenated pair symbols; categories can be extended later. Symbols are case-insensitively unique. Instruments are deactivated rather than deleted.
+- Once signal revisions reference an instrument, its symbol, category, currencies, pip size, and precision are immutable; create a new instrument and deactivate the former one to preserve historical price meaning.
+- Prices are stored as decimals with up to 12 fractional places and validated against each instrument's declared precision. Float values are rejected by signal domain validation.
+- Every signal revision requires an explicit future expiry and at least one take-profit target. Entry range bounds must be supplied together and contain the entry. For BUY, the stop is below the lowest entry and targets are above the highest entry in ascending order; SELL rules are reversed. These are structural validation rules, not execution or profitability calculations.
+- Human-origin signals start as drafts; AI and hybrid origins start as candidates. All origins use submission → human review → approval → explicit publication. Review and publish are separate Django permissions; reviewers cannot review the revision they authored. Rejection and cancellation are terminal and require reasons.
+- Signal revisions, targets, reviews, and events are append-only through model APIs. A correction creates a new revision and restarts review from the origin's initial state; prior publication events remain in history. Expiry is driven by the deterministic expiry service, Celery task, or management command; lifecycle actions also check expiry before progressing. A production scheduler is still required.
+- Role grants use Django model permissions assigned to Django groups; no custom identity system was introduced.
+- AI origin can be recorded as candidate metadata, but no AI generation or market-data integration is implemented. The API does not invent quotes or determine profitability.
+
 ## Unresolved decisions
 
 - Which market-data provider(s), instruments, quote conventions, historical depth, refresh latency, commercial use, redistribution rights, and retention terms are acceptable?
@@ -26,4 +37,4 @@ Record accepted requirements separately from unresolved choices. New decisions s
 
 ## Implementation status
 
-Starter files exist, but runtime, provider integrations, and CI have not been verified. First work item: get the independent backend running and record the tested environment and results.
+The Phase 2 instrument and signal lifecycle slice is implemented with migrations and automated tests. Runtime checks have been run in SQLite CI mode. PostgreSQL/Compose have not been verified in this environment. Licensed market-data selection/ingestion, provider symbol mappings, AI generation/analysis, verification, analytics, risk, and payments remain unimplemented.

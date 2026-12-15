@@ -15,7 +15,13 @@ Use an independently deployable modular monolith. Django/DRF is the API and doma
 - **Analytics:** derived metrics from verified outcomes, including win rate, risk/reward, and weighted R.
 - **Billing integration:** provider-neutral interfaces only after commercial requirements and providers are selected.
 
-These are domain boundaries, not a mandate to create every Django app in the first milestone. Keep modules in one backend deployment until measured needs justify extraction.
+These are domain boundaries, not a mandate to create every Django app at once. Keep modules in one backend deployment until measured needs justify extraction.
+
+## Implemented core domain
+
+The backend currently has `instruments` and `signals` Django apps. Instrument categories are data-driven so later asset classes do not require extending a fixed enum. Forex instruments are normalized currency pairs with currency codes, pip size, price precision, and active state. Signal terms are stored in immutable numbered revisions; take-profit targets are ordered child rows. The logical signal tracks its current revision and current workflow state. Review records and lifecycle events preserve actor, reason, revision, state transition, and timestamp.
+
+Signal commands live in domain services and enforce Django model permissions as well as API permissions. AI and hybrid origins begin as candidate states; every signal must pass review and explicit publication. Reviewers cannot review their own revision. A scheduled invocation of the `expire_due_signals` Celery task or management command moves due live signals to expired; lifecycle actions also recheck expiry so delayed scheduling cannot publish an expired signal. Production scheduling is not yet configured.
 
 ## Data and event flow
 
@@ -25,6 +31,8 @@ These are domain boundaries, not a mandate to create every Django app in the fir
 4. A deterministic verification service evaluates lifecycle events against executable-side prices and records its algorithm version and evidence.
 5. Analytics derive results from immutable signal revisions and verification history; recomputation must be reproducible.
 6. Celery handles retryable ingestion/analysis tasks with idempotency and explicit failure states. It must not convert missing evidence into success.
+
+For the implemented Phase 2 lifecycle, expiry processing selects signals by their current revision's expiry and emits an immutable event. It creates no price observations, fills, or profitability outcomes.
 
 ## Trust and audit
 

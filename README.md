@@ -17,11 +17,13 @@ Requirements: Docker Engine with Compose, or Python 3.12+, Node.js 20+, npm, Flu
 5. For web development: `cd web && npm install && npm run dev`.
 6. For mobile development: `cd mobile && flutter pub get && flutter run` (configure the API base URL for your device/emulator).
 
-The mobile client and web client are independent clients of this product's API. No external market-data or AI credentials are bundled.
+The Phase 2 backend provides `/api/v1/instruments/` and `/api/v1/signals/` resources. Signal actions require Django model permissions; see [API design](API_DESIGN.md) for permission grants and lifecycle routes. Due signals can be expired with `python manage.py expire_due_signals`; production scheduling is not configured yet.
+
+The mobile client and web client are independent clients of this product's API. No external market-data or AI credentials are bundled. AI signal generation and market-data integrations are not implemented.
 
 ## Checks
 
-Backend checks: `cd backend && pytest` and `python manage.py check`. Web checks: `cd web && npm run build`. Mobile checks: `cd mobile && flutter analyze && flutter test`. CI runs these checks on pushes and pull requests.
+Backend checks: `cd backend && python manage.py check && python manage.py makemigrations --check --dry-run && pytest`. In CI without PostgreSQL, use `CI=true pytest` to select the in-memory SQLite test database. Web checks: `cd web && npm run build`. Mobile checks: `cd mobile && flutter analyze && flutter test`. CI runs these checks on pushes and pull requests.
 ## Project context and design documents
 
 - [Agent instructions](AGENTS.md)

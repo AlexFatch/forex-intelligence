@@ -6,7 +6,9 @@ Run and verify the independent Django backend and PostgreSQL setup; migrations; 
 
 ## Phase 2 — Core features
 
-Define instruments and provider symbol mappings; verify commercial market-data licensing; build ingestion/provenance; implement signal authoring for human, AI-candidate, and hybrid paths; enforce candidate versus human-approved published state; add immutable revisions and lifecycle events.
+**Implemented slice:** instrument categories and Forex pair management; human/AI/hybrid-origin signal drafts/candidates; Decimal-based term validation; approval, publication, rejection, cancellation, expiry, revision and audit-event lifecycle; versioned authenticated APIs and tests.
+
+**Remaining in Phase 2:** provider symbol mappings; verify commercial market-data licensing; build market-data ingestion and provenance. AI signal generation is intentionally not started; API origin metadata does not claim that a model generated a signal.
 
 ## Phase 3 — Intelligence
 
