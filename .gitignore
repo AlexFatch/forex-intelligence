@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+staticfiles/
+media/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins*
+.packages
+build/
+*.iml
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS/editor
+.DS_Store
+.vscode/
