@@ -36,7 +36,7 @@ The same actor cannot review a revision they authored. Review approval and publi
 
 ## Planned resource groups
 
-- `/market-data/`: licensed observation status and permitted data access; no provider integration exists yet.
+- `/market-data/`: feed health and permitted observation access, only where the licence allows customer display. Provider selection, licence review, schema, and endpoints are not implemented. Provider evaluation gates are in `MARKET_DATA_REQUIREMENTS.md`.
 - `/analysis/`: AI-assisted analysis with source/provenance and limitations.
 - `/verification/`: deterministic verification runs and evidence references.
 - `/analytics/`: win rate, risk/reward, and weighted R with methodology metadata.

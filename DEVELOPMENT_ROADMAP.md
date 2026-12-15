@@ -10,6 +10,16 @@ Run and verify the independent Django backend and PostgreSQL setup; migrations; 
 
 **Remaining in Phase 2:** provider symbol mappings; verify commercial market-data licensing; build market-data ingestion and provenance. AI signal generation is intentionally not started; API origin metadata does not claim that a model generated a signal.
 
+## Next slice — Market data infrastructure
+
+1. Complete a provider evaluation against `MARKET_DATA_REQUIREMENTS.md`, including commercial use, display/redistribution, AI processing, and retention rights. Do not select from marketing claims alone.
+2. Resolve feed product, required instruments, quote semantics, live latency, historical granularity/depth, correction behavior, and retention before finalizing migrations or API contracts.
+3. Implement provider-neutral provider/symbol/license metadata and an append-only normalized observation model using Decimal bid/ask values and event/receive timestamps. Preserve source identity and quality flags; make ingestion idempotent and gaps observable.
+4. Add an adapter and ingestion health reporting only after an authorized provider test credential and representative test data are available. Keep credentials outside source control.
+5. Verify migrations, provider contract behavior, stale/gap/replay handling, API permissions, and licence-compatible display before describing live data as available.
+
+No provider, feed credentials, live quotes, schema, or ingestion endpoint has been added in this documentation slice.
+
 ## Phase 3 — Intelligence
 
 Add AI-assisted analysis with source/version disclosure. Build deterministic verification using executable-side prices and recorded provider conventions. Define and test treatment of ambiguous candles, missing ticks, gaps, partial take-profits, stop losses, expiry, and cancellation before publishing outcome results.
@@ -20,7 +30,9 @@ Add reproducible performance metrics (win rate, risk/reward, weighted R), instru
 
 ## Phase 5 — Interfaces
 
-Build React/TypeScript web and Flutter Android/iOS clients against the versioned API. Keep user-visible source/approval and verification uncertainty clear.
+**Initial web dashboard:** the React client now authenticates against the existing JWT endpoint and displays configured instruments and recent signal activity. Live prices and performance remain explicitly unavailable until licensed market data and deterministic verification exist. The Flutter client remains a foundation screen.
+
+Continue the React/TypeScript web and Flutter Android/iOS clients against the versioned API. Keep user-visible source/approval and verification uncertainty clear.
 
 ## Phase 6 — Release
 

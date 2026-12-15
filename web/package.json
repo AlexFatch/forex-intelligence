@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit --module ESNext --moduleResolution Bundler --target ES2020 --skipLibCheck vite.config.ts",
+    "build": "npm run typecheck && vite build --configLoader runner",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

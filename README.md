@@ -19,7 +19,7 @@ Requirements: Docker Engine with Compose, or Python 3.12+, Node.js 20+, npm, Flu
 
 The Phase 2 backend provides `/api/v1/instruments/` and `/api/v1/signals/` resources. Signal actions require Django model permissions; see [API design](API_DESIGN.md) for permission grants and lifecycle routes. Due signals can be expired with `python manage.py expire_due_signals`; production scheduling is not configured yet.
 
-The mobile client and web client are independent clients of this product's API. No external market-data or AI credentials are bundled. AI signal generation and market-data integrations are not implemented.
+The React web client provides an authenticated market overview with configured instruments and recent signals. Market prices and performance remain marked unavailable until licensed market-data and deterministic verification are implemented. The Flutter app is currently a foundation screen. No external market-data or AI credentials are bundled.
 
 ## Checks
 
@@ -33,5 +33,6 @@ Backend checks: `cd backend && python manage.py check && python manage.py makemi
 - [API design](API_DESIGN.md)
 - [Development roadmap](DEVELOPMENT_ROADMAP.md)
 - [Decisions and open questions](DECISIONS.md)
+- [Market data provider requirements](MARKET_DATA_REQUIREMENTS.md)
 
 These are planning and context documents; they do not indicate that planned features or integrations are implemented.

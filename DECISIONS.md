@@ -26,7 +26,8 @@ Record accepted requirements separately from unresolved choices. New decisions s
 
 ## Unresolved decisions
 
-- Which market-data provider(s), instruments, quote conventions, historical depth, refresh latency, commercial use, redistribution rights, and retention terms are acceptable?
+- Which market-data provider/product and instruments are acceptable? Resolve quote conventions, timestamp semantics, historical depth/granularity, refresh latency, commercial use, redistribution/display rights, AI-processing rights, and retention terms against `MARKET_DATA_REQUIREMENTS.md` before integration.
+- Should the initial market-data MVP store quote/tick observations, bid/ask bars, or both? What history retention and correction model does the selected contract allow?
 - What signal lifecycle states and approval permissions are required? Can an AI candidate ever be auto-approved? Current requirement says published signals require human approval; any change requires explicit decision.
 - Exact entry/exit modeling, price event ordering, spread handling, candle ambiguity policy, data-gap thresholds, partial target allocation, stop/target same-time precedence, expiry/cancellation interaction, and indeterminate outcome states.
 - Definitions for win rate denominator, risk/reward, initial risk, weighted-R weights, costs/slippage, aggregation windows, and corrections after new licensed evidence.
@@ -38,3 +39,10 @@ Record accepted requirements separately from unresolved choices. New decisions s
 ## Implementation status
 
 The Phase 2 instrument and signal lifecycle slice is implemented with migrations and automated tests. The GitHub Actions backend job is configured to use PostgreSQL 16, apply migrations, and run Django checks, OpenAPI validation, and pytest against PostgreSQL. PostgreSQL execution remains to be verified by a successful CI run. Licensed market-data selection/ingestion, provider symbol mappings, AI generation/analysis, verification, analytics, risk, and payments remain unimplemented.
+
+## Market data requirements (2026-12-15)
+
+- **Decision:** document provider-neutral evaluation gates and a proposed observation boundary before selecting a provider or committing to market-data schema/API behavior.
+- **Rationale:** intended commercial use, redistribution/display rights, retention, quote conventions, and product granularity depend on the provider contract and must not be assumed.
+- **Affected documents:** `MARKET_DATA_REQUIREMENTS.md`, `ARCHITECTURE.md`, `DATABASE_DESIGN.md`, `API_DESIGN.md`, `DEVELOPMENT_ROADMAP.md`.
+- **Status:** requirements documented; provider selection, licence verification, schema, adapter, and ingestion remain open.

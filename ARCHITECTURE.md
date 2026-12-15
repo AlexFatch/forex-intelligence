@@ -42,6 +42,8 @@ Use append-only revisions/events for published signal changes and verification h
 
 Provider adapters isolate market-data, AI, and payment vendors. Market-data use is blocked until commercial licensing is verified. Provider conventions must be normalized without losing original evidence. Payment provider selection and authentication policy details remain unresolved. Local Docker Compose is for development; production topology, hosting, backups, observability, scaling and secret storage are open operational decisions.
 
+Market-data provider selection must follow the evidence and acceptance gates in `MARKET_DATA_REQUIREMENTS.md`. The intended boundary is an adapter that yields normalized, Decimal bid/ask observations while preserving provider symbol, event/receive timestamps, convention, event identity, and quality metadata. A quote, bar, or indicative price must not be represented as an execution. Ingestion must report gaps and stale data; it must not invent or silently carry prices forward. This contract is a design requirement only; no feed adapter or market-data models are implemented yet.
+
 ## Failure behavior
 
 Unavailable, stale, gapped, or ambiguous price evidence must be surfaced as a verification limitation and must not yield a fabricated profitable/unprofitable result. Background task retries must not duplicate immutable events. API failures must not turn an AI suggestion into an approved signal.

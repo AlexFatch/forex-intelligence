@@ -23,8 +23,8 @@ Once referenced by a signal revision, an instrument's symbol, category, currenci
 ## Planned entities
 
 - **User / Role:** identity uses this product's Django auth database and model permissions. No Academy identity sharing.
-- **ProviderSymbolMapping / MarketDataProvider / LicenseRecord:** provider aliases, commercial rights, and provenance are not implemented. Verify licensing before selecting or ingesting a source.
-- **PriceObservation:** instrument, provider, observation/event time, received time, bid, ask, source convention, quality/completeness, and provenance. Retention depends on licensed rights.
+- **ProviderSymbolMapping / MarketDataProvider / LicenseRecord:** provider aliases, commercial rights, and provenance are not implemented. Verify licensing before selecting or ingesting a source; see `MARKET_DATA_REQUIREMENTS.md`.
+- **PriceObservation:** instrument, provider, provider event identity, observation/event time, received time, Decimal bid and ask, data kind/granularity, source convention, quality flags, and provenance. Retention depends on licensed rights.
 - **VerificationRun / VerificationEvent:** immutable evaluator version, revision evaluated, price-data references, bid/ask convention, event ordering, calculation inputs, outcome/uncertainty state, reasons, and timestamps.
 - **PartialExit / OutcomeLeg:** ordered partial take-profit or stop/exit events, quantity/fraction, executable price and evidence, and realized R contribution. Exact aggregation policy is open.
 - **RiskConfiguration / RiskAssessment:** versioned user/system constraints and deterministic assessment inputs/outputs.
@@ -37,4 +37,4 @@ Foreign keys protect instruments, revisions, and audit history from hard deletio
 
 ## Open schema decisions
 
-Provider symbol mapping, market-data licensing/provenance, verification, partial take-profit allocation, partial fills, same-time stop/target precedence, outcome vocabulary, R denominator, weighted-R weighting, and data retention remain unresolved and unimplemented. See `DECISIONS.md`.
+Provider symbol mapping, market-data licensing/provenance, provider-specific quote and timestamp semantics, the tick/bar storage policy, verification, partial take-profit allocation, partial fills, same-time stop/target precedence, outcome vocabulary, R denominator, weighted-R weighting, and data retention remain unresolved and unimplemented. See `DECISIONS.md` and `MARKET_DATA_REQUIREMENTS.md`.
