@@ -30,7 +30,7 @@ Add reproducible performance metrics (win rate, risk/reward, weighted R), instru
 
 ## Phase 5 — Interfaces
 
-**Initial web dashboard:** the React client now authenticates against the existing JWT endpoint and displays configured instruments and recent signal activity. Live prices and performance remain explicitly unavailable until licensed market data and deterministic verification exist. The Flutter client remains a foundation screen.
+**Web management slice:** the React client authenticates against the existing JWT endpoint and supports instrument management plus signal creation, filtering, lifecycle actions, immutable revisions, and event/review history. Live prices and performance remain explicitly unavailable until licensed market data and deterministic verification exist. The Flutter client remains a foundation screen.
 
 Continue the React/TypeScript web and Flutter Android/iOS clients against the versioned API. Keep user-visible source/approval and verification uncertainty clear.
 
