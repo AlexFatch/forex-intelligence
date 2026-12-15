@@ -37,4 +37,4 @@ Record accepted requirements separately from unresolved choices. New decisions s
 
 ## Implementation status
 
-The Phase 2 instrument and signal lifecycle slice is implemented with migrations and automated tests. Runtime checks have been run in SQLite CI mode. PostgreSQL/Compose have not been verified in this environment. Licensed market-data selection/ingestion, provider symbol mappings, AI generation/analysis, verification, analytics, risk, and payments remain unimplemented.
+The Phase 2 instrument and signal lifecycle slice is implemented with migrations and automated tests. The GitHub Actions backend job is configured to use PostgreSQL 16, apply migrations, and run Django checks, OpenAPI validation, and pytest against PostgreSQL. PostgreSQL execution remains to be verified by a successful CI run. Licensed market-data selection/ingestion, provider symbol mappings, AI generation/analysis, verification, analytics, risk, and payments remain unimplemented.

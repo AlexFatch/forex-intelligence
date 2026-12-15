@@ -26,4 +26,4 @@ Independent Django REST Framework modular-monolith backend and PostgreSQL databa
 
 ## Delivery status
 
-Phase 2 instrument management and the signal authoring/review/publication lifecycle are implemented in the backend. This does not include AI generation, market-data ingestion, price verification, analytics, or risk features. Tests use SQLite CI mode; PostgreSQL and Docker Compose have not been verified in this environment. See `DEVELOPMENT_ROADMAP.md` for remaining work.
+Phase 2 instrument management and the signal authoring/review/publication lifecycle are implemented in the backend. This does not include AI generation, market-data ingestion, price verification, analytics, or risk features. CI and local backend checks/tests are configured for PostgreSQL; a successful PostgreSQL CI run is still needed to verify execution. See `DEVELOPMENT_ROADMAP.md` for remaining work.

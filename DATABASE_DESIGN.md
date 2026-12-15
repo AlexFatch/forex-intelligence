@@ -2,6 +2,10 @@
 
 This document distinguishes the implemented Phase 2 schema from planned entities. The tables described below are in the Forex Intelligence-owned database; market-data ingestion and verification tables remain conceptual and have not been implemented.
 
+## Development and CI database
+
+PostgreSQL is the only supported Django database for local development and CI. The GitHub Actions backend job starts a PostgreSQL 16 service, applies migrations, runs Django checks and OpenAPI validation, then runs pytest against that same service. Local backend checks and tests must use a PostgreSQL instance configured through `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, and `POSTGRES_PORT`; there is no SQLite CI/test fallback.
+
 ## Implemented entities
 
 - **InstrumentCategory:** unique slug, display name, and whether the category requires a currency pair. A data row seeds the `forex` category; administrators can add later categories without changing a Python enum.

@@ -185,7 +185,7 @@ class SignalService:
     @transaction.atomic
     def revise_signal(cls, *, actor, signal_id: int, **terms) -> Signal:
         _require_permission(actor, "revise_signal")
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if cls._expire_if_due(signal):
             return signal
         if signal.status not in ACTIVE_STATUSES:
@@ -209,7 +209,7 @@ class SignalService:
     @transaction.atomic
     def submit_for_review(cls, *, actor, signal_id: int) -> Signal:
         _require_permission(actor, "submit_signal")
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if cls._expire_if_due(signal):
             return signal
         if signal.status not in (Signal.Status.DRAFT, Signal.Status.CANDIDATE):
@@ -221,7 +221,7 @@ class SignalService:
     @transaction.atomic
     def approve(cls, *, actor, signal_id: int, reason: str = "") -> Signal:
         _require_permission(actor, "review_signal")
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if cls._expire_if_due(signal):
             return signal
         cls._require_reviewable(signal, actor)
@@ -239,7 +239,7 @@ class SignalService:
         reason = reason.strip()
         if not reason:
             raise ValidationError({"reason": "A rejection reason is required."})
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if cls._expire_if_due(signal):
             return signal
         cls._require_reviewable(signal, actor)
@@ -259,7 +259,7 @@ class SignalService:
     @transaction.atomic
     def publish(cls, *, actor, signal_id: int) -> Signal:
         _require_permission(actor, "publish_signal")
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if cls._expire_if_due(signal):
             return signal
         if signal.status != Signal.Status.APPROVED or signal.approved_revision_id != signal.current_revision_id:
@@ -274,7 +274,7 @@ class SignalService:
         reason = reason.strip()
         if not reason:
             raise ValidationError({"reason": "A cancellation reason is required."})
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if cls._expire_if_due(signal):
             return signal
         if signal.status not in ACTIVE_STATUSES:
@@ -286,7 +286,7 @@ class SignalService:
     @transaction.atomic
     def expire(cls, *, signal_id: int, as_of=None) -> Signal:
         as_of = as_of or timezone.now()
-        signal = Signal.objects.select_for_update().select_related("current_revision").get(pk=signal_id)
+        signal = Signal.objects.select_for_update(of=("self",)).select_related("current_revision").get(pk=signal_id)
         if signal.status not in ACTIVE_STATUSES:
             raise ValidationError({"status": f"Signals in {signal.status} status cannot expire."})
         if signal.current_revision.expires_at > as_of:

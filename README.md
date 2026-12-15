@@ -23,7 +23,7 @@ The mobile client and web client are independent clients of this product's API. 
 
 ## Checks
 
-Backend checks: `cd backend && python manage.py check && python manage.py makemigrations --check --dry-run && pytest`. In CI without PostgreSQL, use `CI=true pytest` to select the in-memory SQLite test database. Web checks: `cd web && npm run build`. Mobile checks: `cd mobile && flutter analyze && flutter test`. CI runs these checks on pushes and pull requests.
+Backend checks: `cd backend && python manage.py check && python manage.py makemigrations --check --dry-run && pytest`. Backend checks and tests use PostgreSQL in local development and CI; configure `POSTGRES_*` to point at a running PostgreSQL instance. CI starts a PostgreSQL 16 service and applies migrations before checking and testing. Web checks: `cd web && npm run build`. Mobile checks: `cd mobile && flutter analyze && flutter test`. CI runs these checks on pushes and pull requests.
 ## Project context and design documents
 
 - [Agent instructions](AGENTS.md)

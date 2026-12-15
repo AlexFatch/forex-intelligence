@@ -2,11 +2,30 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: forex_intelligence_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d forex_intelligence_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
-      CI: 'true'
+      POSTGRES_DB: forex_intelligence_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
     defaults:
       run:
         working-directory: backend
@@ -18,6 +37,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r requirements.txt
+      - run: python manage.py migrate --noinput
       - run: python manage.py check
       - run: python manage.py spectacular --validate --file /tmp/openapi.yml
       - run: pytest
